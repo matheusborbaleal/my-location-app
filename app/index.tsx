@@ -51,27 +51,8 @@ export default function MapScreen() {
                 setInitialRegion(region);
 
             } catch (error) {
-
-                const mockLocation = {
-                    coords: {
-                        latitude: -22.9068,
-                        longitude: -43.1729,
-                        altitude: null,
-                        accuracy: null,
-                        altitudeAccuracy: null,
-                        heading: null,
-                        speed: null,
-                    }
-                };
-
-                const region = {
-                    latitude: mockLocation.coords.latitude,
-                    longitude: mockLocation.coords.longitude,
-                    latitudeDelta: 0.05,
-                    longitudeDelta: 0.05,
-                };
-                setInitialRegion(region);
-
+                console.error("Erro ao obter localização:", error);
+                setErrorMsg('Não foi possível obter a localização.');
             }
         })();
     }, []);
